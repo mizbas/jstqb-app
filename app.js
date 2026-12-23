@@ -118,6 +118,8 @@ setInterval(() => { if (!st.mock || location.hash !== '#exam') return; if (!left
 // ---- ほかの画面
 const row = (href, n, small, v, cls = '') => `<li><a href="${href}"><span class="t"><span class="n">${n}</span>${small ? `<small>${small}</small>` : ''}</span><span class="v ${cls}">${v}</span></a></li>`;
 const brow = (d, n, small, v, off, cls = '') => `<li><button data-do="${d}" ${off ? 'disabled' : ''}><span class="t"><span class="n">${n}</span>${small ? `<small>${small}</small>` : ''}</span><span class="v ${cls}">${v}</span></button></li>`;
+const appList = () => `<ul class="rows">${APPS.map(([n, s, u]) => row(u, n, s, '開く')).join('')}<li><div class="r"><span class="t">Java<small>これから作ります</small></span><span class="v">準備中</span></div></li></ul>`;
+const apps = () => put(`<div class="wrap"><h1>ほかの勉強アプリ</h1>${appList()}</div>`);
 const home = () => {
   const due = T.due(st.q, today()), wk = T.weak(st.t), wr = T.wrongs(st.q), nx = T.lessons.find(l => !st.les[l.id]), dn = T.lessons.filter(l => st.les[l.id]).length;
   const d = st.date ? T.daysTo(today(), st.date) : null, r = st.run, first = !Object.keys(st.q).length && !dn;
@@ -132,7 +134,7 @@ const home = () => {
   ${brow('wrong', '間違えたままの問題', '正解すると、ここから外れる', wr.length ? wr.length + '問' : 'なし', !wr.length, 'w')}
   ${brow('weak', '苦手な分野', wk.length ? wk.map(x => T.los[x.k]).join('、') : '同じ分野を3問以上解くと判定します', wk.length ? '10問まで' : 'なし', !wk.length, 'w')}
   </ul>
-  <h2>ほかの勉強アプリ</h2><ul class="rows">${APPS.map(([n, s, u]) => row(u, n, s, '開く')).join('')}<li><div class="r"><span class="t">Java<small>これから作ります</small></span><span class="v">準備中</span></div></li></ul>
+  <h2>ほかの勉強アプリ</h2>${appList()}
   <p class="small">JSTQBやISTQBの公認ではない、個人が作ったアプリです。専門家の監修は受けていません。</p></div>`);
 };
 const lessons = () => put(`<div class="wrap"><h1>レッスン</h1>${T.chapters.map(c => `<h2>${c.no}章 ${c.name}</h2><ul class="rows">${T.lessons.filter(l => l.ch === c.no).map(l => row('#lesson-' + l.id, l.title, `${l.lo} ${T.los[l.lo]}`, st.les[l.id] ? '済' : '', 'k')).join('')}</ul>`).join('')}<p class="small">${[1, 2, 3, 4, 5, 6].filter(n => !T.chapters.some(c => c.no === n)).join('、')}章は準備中です。</p></div>`);
@@ -158,7 +160,7 @@ const nav = () => { const h = location.hash.slice(1) || 'home', cur = h.startsWi
 const route = () => {
   const h = location.hash.slice(1) || 'home', solving = ['play', 'exam'].includes(h); screen = h; drawn = today(); nav();
   $('#fab').hidden = !solving; if (!solving) tools(false);
-  h.startsWith('lesson-') ? lesson(h.slice(7)) : ({ home, lessons, practice, play: () => play(), mock: mockHome, exam: () => exam(), result, record, prefs }[h] || home)();
+  h.startsWith('lesson-') ? lesson(h.slice(7)) : ({ home, lessons, practice, play: () => play(), mock: mockHome, exam: () => exam(), result, record, prefs, apps }[h] || home)();
 };
 
 // ---- 電卓とメモ
