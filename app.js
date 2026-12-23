@@ -2,8 +2,8 @@
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const main = $('#main'), KEY = 'jstqb-fl-v1', L = 'ABCDE';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-// ほかの学習アプリ。JavaとAWSは、できたらここに足す
-const APPS = [['簿記の伝票ドリル', '日商簿記3級', 'https://mizbas.github.io/boki-app/']];
+// ほかの学習アプリ。Javaは、できたらここに足す
+const APPS = [['クラウド構成ドリル', 'AWS クラウドプラクティショナー', 'https://mizbas.github.io/aws-app/'], ['簿記の伝票ドリル', '日商簿記3級', 'https://mizbas.github.io/boki-app/']];
 
 let st = T.blank(), canSave = true;
 try { st = T.clean(JSON.parse(localStorage.getItem(KEY))); } catch { }
@@ -132,7 +132,7 @@ const home = () => {
   ${brow('wrong', '間違えたままの問題', '正解すると、ここから外れる', wr.length ? wr.length + '問' : 'なし', !wr.length, 'w')}
   ${brow('weak', '苦手な分野', wk.length ? wk.map(x => T.los[x.k]).join('、') : '同じ分野を3問以上解くと判定します', wk.length ? '10問まで' : 'なし', !wk.length, 'w')}
   </ul>
-  <h2>ほかの勉強アプリ</h2><ul class="rows">${APPS.map(([n, s, u]) => row(u, n, s, '開く')).join('')}<li><div class="r"><span class="t">JavaとAWS<small>これから作ります</small></span><span class="v">準備中</span></div></li></ul>
+  <h2>ほかの勉強アプリ</h2><ul class="rows">${APPS.map(([n, s, u]) => row(u, n, s, '開く')).join('')}<li><div class="r"><span class="t">Java<small>これから作ります</small></span><span class="v">準備中</span></div></li></ul>
   <p class="small">JSTQBやISTQBの公認ではない、個人が作ったアプリです。専門家の監修は受けていません。</p></div>`);
 };
 const lessons = () => put(`<div class="wrap"><h1>レッスン</h1>${T.chapters.map(c => `<h2>${c.no}章 ${c.name}</h2><ul class="rows">${T.lessons.filter(l => l.ch === c.no).map(l => row('#lesson-' + l.id, l.title, `${l.lo} ${T.los[l.lo]}`, st.les[l.id] ? '済' : '', 'k')).join('')}</ul>`).join('')}<p class="small">${[1, 2, 3, 4, 5, 6].filter(n => !T.chapters.some(c => c.no === n)).join('、')}章は準備中です。</p></div>`);
