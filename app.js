@@ -155,7 +155,7 @@ const record = () => {
 const prefs = () => put(`<div class="wrap"><h1>設定</h1><label for="date">試験を受ける日</label><p><input type="date" id="date" value="${st.date}"></p><p class="small">今の出題範囲は、シラバス 2023V4.0.J02 の1種類だけです。今後、改定されることがあります。申し込む前に<a href="https://www.jstqb.jp/" rel="noopener">JSTQBのサイト</a>で確かめてください。</p>
   <h2>このアプリについて</h2><p>JSTQBやISTQBの公認ではない、個人が作ったアプリです。専門家の監修は受けていません。問題はすべて自作です。解説は、下のシラバスをもとに自分の言葉で書いています。</p>
   <ul><li><a href="https://www.jstqb.jp/wordpress/wp-content/uploads/2026/02/CORE-FOUNDATION-FLシラバスCTFL.pdf" rel="noopener">テスト技術者資格制度 Foundation Level シラバス 2023V4.0.J02</a><br><span class="small">© International Software Testing Qualifications Board、日本語翻訳版 © Japan Software Testing Qualifications Board</span></li><li><a href="https://www.jstqb.jp/guidance" rel="noopener">JSTQBの試験案内</a>（40問、60分）</li><li><a href="https://istqb.org/?sdm_process_download=1&download_id=3832" rel="noopener">ISTQBの試験の構成表</a>（章ごとの出題数、26点以上で合格）</li></ul>
-  <p class="small">シラバスの著作権は、ISTQBとJSTQBにあります。ISTQBはInternational Software Testing Qualifications Boardの登録商標です。</p></div>`);
+  <p class="small">シラバスの著作権は、ISTQBとJSTQBにあります。<br>※ISTQB® はベルギーに本部を設置する NPO 法人 International Software Testing Qualifications Board の登録商標です。<br>※JSTQB® は特定非営利活動法人 ソフトウェアテスト技術振興協会の登録商標です。</p></div>`);
 
 const NAV = [['home', 'ホーム'], ['lessons', 'レッスン'], ['practice', '練習'], ['mock', '模試'], ['record', '記録']];
 const nav = () => { const h = location.hash.slice(1) || 'home', cur = h.startsWith('lesson') ? 'lessons' : ['exam', 'result'].includes(h) ? 'mock' : h === 'play' ? (st.run?.back || 'home').replace(/^lesson-.*/, 'lessons') : h; $('#nav').innerHTML = NAV.map(([k, n]) => `<a href="#${k}" ${k === cur ? 'aria-current="page"' : ''}>${n}</a>`).join(''); };
